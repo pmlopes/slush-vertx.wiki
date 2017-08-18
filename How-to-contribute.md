@@ -1,0 +1,1 @@
+## Guidelines to contribute to slush-vertx
