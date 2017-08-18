@@ -1,5 +1,5 @@
 * [[Home|Home]]
-* [[Project structure|slush-vertx-Structure]]
+* [[Project structure|Slush-Vert.x-Structure]]
 * [[How to contribute|How-to-contribute]]
-  - [[Create a new generator|create-generator]]
-  - [[Add new language to existing generator|new-language-existing-generator]]
+  - [[Create a new generator|Create-a-new-generator]]
+  - [[Add new language to existing generator|Add-new-language-to-existing-generator]]
