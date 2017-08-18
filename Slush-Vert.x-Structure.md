@@ -114,7 +114,7 @@ For every language metadata, there are fields allowed and fields optional:
 
 #### Variables templates
 
-`var_templates` object describes variables that needs additional processing after all questions. For example the Java source directory depends on package name, so It can be defined only after the user inputs the package name. It can also used to _sanitize_ user input, for example removing unallowed characters.
+`var_templates` object describes variables that needs additional processing after all questions. For example the Java source directory depends on package name, so It can be defined only after the user inputs the package name. It can also used to _clean_ user input, for example removing unallowed characters.
 
 The keys of `var_templates` are the variables names, while the values can be:
 * a sync lambda function with `project_info` as parameter and string as return value
