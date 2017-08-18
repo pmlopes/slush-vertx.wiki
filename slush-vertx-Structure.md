@@ -3,6 +3,8 @@
 * [`Utils.class.js`](https://github.com/pmlopes/slush-vertx/blob/master/src/Utils.class.js): a class that does pretty everything :smile:
 * [`common_metadata.js`](https://github.com/pmlopes/slush-vertx/blob/master/src/common_metadata.js): pre-built metadata to describe your generator
 
+
+
 ## Generators
 
 Generators are the most important scripts of slush-vertx. They:
@@ -39,6 +41,8 @@ The generation function is the entry point for the generator. **It's required** 
 It requests to the user all informations needed for generation, in particular the **language** and the **build tool**. To provide that functionality, a generation function use the [`Utils.processLanguage(languagesMetadata, project_info)`](https://github.com/pmlopes/slush-vertx/blob/master/src/Utils.class.js) function. This function elaborates an array of languages metadata and puts the results inside `project_info` object. Give a look at [Project info and languages metadata](#Project-info-and-languages-metadata) to understand the role of this two objects
 
 Then it runs the [rendering function](Rendering-function) and write its results with [`Utils.writeFilesArraySync()`](https://github.com/pmlopes/slush-vertx/blob/master/src/Utils.class.js)
+
+To simplify the creation of the generation function, there is a method called [`Utils.Utils.generateGenerationFunction(languagesMetadata, renderingFunction)`](https://github.com/pmlopes/slush-vertx/blob/master/src/Utils.class.js) that does all the work
 
 ### Project info and languages metadata
 `project_info` is the main metadata object used for code generation. It's builded by slush-vertx before generator's `generate` function is called.
@@ -137,11 +141,38 @@ The rendering function provides additional metadata elaboration (sometimes via [
 }]
 ```
 
-### Metadata function
+Inside [`Utils`](https://github.com/pmlopes/slush-vertx/blob/master/src/Utils.class.js), you can find two functions to create a rendering function:
 
+* `generateRenderingFunction(generator_directory_name)`: It wants `templates` as an array containing directories of templates and **requires** a `src_dir` field inside `project_info`. It renders templates passing to template engine the `project_info` object and prepend at all templates paths the `src_dir`. You can find an example of this function's usage inside [Vert.x Starter Generator](https://github.com/pmlopes/slush-vertx/blob/master/src/generators/starter_generator/main.js)
+* `generateComplexRenderingFunction(generator_directory_name)`: It permits to create groups of templates. It wants `templates` as an object with group names as keys and arrays of templates directories as values. It **requires**, for every group name, a `[group_name]_dir` field inside `project_info`. You can find an example of this function's usage inside [Vert.x Web Server Starter](https://github.com/pmlopes/slush-vertx/blob/master/src/generators/vertx_web_starter_generator/main.js)
+
+In both cases `generator_directory_name` is the name of directory where slush-vertx can find templates and `templates` directories are name of relative directories of templates. For example with this directory structure:
+
+```sh
+├── project_templates
+│   └── starter_generator
+│       ├── groovy
+│       │   └── MainVerticle.groovy
+│       ├── java
+│       │   └── MainVerticle.java
+│       ├── javascript
+│       │   └── main.js
+│       ├── kotlin
+│       │   └── MainVerticle.kt
+│       └── ruby
+│           └── main.rb
+└── src
+    └── generators
+        └── starter_generator
+            └── main.js
+```
+
+`generator_directory_name` is `starter_generator`, and `templates` are searched inside `project_templates/starter_generator/[language_choosen]/`. So `templates` directory of `MainVerticle.java` is `MainVerticle.java`. Every subdirectory declared inside `templates` are preserved.
+
+### Metadata function
+Sometimes It's useful to create a generator
 
 ## Templates
-
 
 ## Build tools
 
