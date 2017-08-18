@@ -117,7 +117,7 @@ For every language metadata, there are fields allowed and fields optional:
 `var_templates` object describes variables that needs additional processing after all questions. For example the Java source directory depends on package name, so It can be defined only after the user inputs the package name. It can also used to _sanitize_ user input, for example removing unallowed characters.
 
 The keys of `var_templates` are the variables names, while the values can be:
-* a lambda function with `project_info` as parameter and string as return value
+* a sync lambda function with `project_info` as parameter and string as return value
 * a [string template](https://github.com/Matt-Esch/string-template). To the rendering function all `project_info` object is passed
 
 #### `Utils.processLanguage(languagesMetadata, project_info)`
@@ -141,7 +141,7 @@ Now `project_info` is ready to be used from templates.
 
 ### Rendering function
 
-The rendering function provides additional metadata elaboration (sometimes via [Metadata function](#Metadata-function)) and renders templates. To use the rendering function in combination with [`Utils.writeFilesArraySync()`](https://github.com/pmlopes/slush-vertx/blob/master/src/Utils.class.js) (called by [Generation function](#Generation-function)), this function returns an objects array:
+The sync rendering function provides additional metadata elaboration (sometimes via [Metadata function](#Metadata-function)) and renders templates. To use the rendering function in combination with [`Utils.writeFilesArraySync()`](https://github.com/pmlopes/slush-vertx/blob/master/src/Utils.class.js) (called by [Generation function](#Generation-function)), this function returns an objects array:
 
 ```javascript
 [{
