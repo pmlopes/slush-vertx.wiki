@@ -110,7 +110,7 @@ For every language metadata, there are fields allowed and fields optional:
     * `group`, `artifact` and `version` of the dependency (**Required**)
     * `test` boolean that defines if dependency is for `test` scope or not
 * `questions`: List of [inquirer's questions objects](https://www.npmjs.com/package/inquirer#question). Every questions answer is appended to `project_info` object.
-* `var_templates`: Object with description of [Variables templates](#Variable-templates). After the processing, this variables are appended to `project_info` object.
+* `var_templates`: Object with description of [Variables templates](#Variables-templates). After the processing, this variables are appended to `project_info` object.
 
 #### Variables templates
 
@@ -127,7 +127,7 @@ This function gives life to all metadatas described before. It:
 * Asks what language you want
 * Asks what build tool you want
 * Asks other questions defined in `questions` field
-* Process [variables templates](#Variable-templates)
+* Process [variables templates](#Variables-templates)
 * Builds `project_info` object
 
 When It builds `project_info` object, It places inside:
@@ -135,7 +135,7 @@ When It builds `project_info` object, It places inside:
 * All fields from choosen language metadata
 * `build_tool` that contains all metadata from choosen build tool
 * All answers to questions declared in `questions`
-* All processed [variables templates](#Variable-templates)
+* All processed [variables templates](#Variables-templates)
 
 Now `project_info` is ready to be used from templates.
 
