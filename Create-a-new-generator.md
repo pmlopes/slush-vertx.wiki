@@ -89,7 +89,21 @@ let super_awesome_rendering_function = function (project_info) {
 ```
 
 ## Generation function
-To create the generation function, use [`Utils.generateGenerationFunction(languagesMetadata, renderingFunction)`](https://github.com/pmlopes/slush-vertx/blob/master/src/Utils.class.js) and pass to it the languages metadata and the rendering function
+To create the generation function, use [`Utils.generateGenerationFunction(languagesMetadata, renderingFunction)`](https://github.com/pmlopes/slush-vertx/blob/master/src/Utils.class.js) and pass to it the languages metadata and the rendering function. For example:
+
+```javascript
+let languagesMetadata = [...];
+let renderingFunction = Utils.generateRenderingFunction("super_awesome_generator");
+let generationFunction = Utils.generateGenerationFunction(languagesMetadata, renderingFunction);
+
+// Now export the generator!
+module.exports = {
+  name: "Super Awesome Vert.x generator",
+  description: "This generator does a lot of awesome things, like generate the code",
+  generate: generationFunction,
+  render: renderingFunction
+}
+```
 
 ### Custom generation function
 Sometimes you need to create a custom generation function, for example when you need to load an external Json. In this case you can write your own generation function:
