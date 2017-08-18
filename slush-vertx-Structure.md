@@ -1,9 +1,7 @@
-## slush-vertx Main components
+## Main components of slush-vertx
 
 * [`Utils.class.js`](https://github.com/pmlopes/slush-vertx/blob/master/src/Utils.class.js): a class that does pretty everything :smile:
 * [`common_metadata.js`](https://github.com/pmlopes/slush-vertx/blob/master/src/common_metadata.js): pre-built metadata to describe your generator
-
-
 
 ## Generators
 
@@ -169,10 +167,15 @@ In both cases `generator_directory_name` is the name of directory where slush-ve
 
 `generator_directory_name` is `starter_generator`, and `templates` are searched inside `project_templates/starter_generator/[language_choosen]/`. So `templates` directory of `MainVerticle.java` is `MainVerticle.java`. Every subdirectory declared inside `templates` are preserved.
 
-### Metadata function
-Sometimes It's useful to create a generator
-
 ## Templates
+The generator's templates are inside `project_templates` directory. slush-vertx uses [Handlebars.js](http://handlebarsjs.com/) together with [Handlebars helpers](https://github.com/helpers/handlebars-helpers) as template engine.
 
 ## Build tools
+Templates for build tools are included inside slush-vertx. This table describes supported build tools/language combinations:
 
+| Build tool | Java | Kotlin | Javascript | Groovy | Ruby |
+|------------------------|------|--------|------------|--------|------|
+| Maven | :heavy_check_mark: | :heavy_check_mark: | :x: | :heavy_check_mark: | :heavy_check_mark: |
+| Gradle | :heavy_check_mark: | :x: | :x: | :heavy_check_mark: | :heavy_check_mark: |
+| NPM | :x: | :x: | :heavy_check_mark: | :x: | :x: |
+| NPM with Jar packaging | :x: | :x: | :heavy_check_mark: | :x: | :x: |
