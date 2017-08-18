@@ -54,7 +54,7 @@ It requests to the user all informations needed for generation, in particular th
 
 Then it runs the [rendering function](Rendering-function) and write its results with [`Utils.writeFilesArraySync()`](https://github.com/pmlopes/slush-vertx/blob/master/src/Utils.class.js)
 
-To simplify the creation of the generation function, there is a method called [`Utils.Utils.generateGenerationFunction(languagesMetadata, renderingFunction)`](https://github.com/pmlopes/slush-vertx/blob/master/src/Utils.class.js) that does all the work
+To simplify the creation of the generation function, there is a method called [`Utils.generateGenerationFunction(languagesMetadata, renderingFunction)`](https://github.com/pmlopes/slush-vertx/blob/master/src/Utils.class.js) that does all the work
 
 ### Project info and languages metadata
 `project_info` is the main metadata object used for code generation. It's builded by slush-vertx before generator's `generate` function is called.
